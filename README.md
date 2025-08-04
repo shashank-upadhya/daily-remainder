@@ -1,6 +1,12 @@
-# daily_remainder_app
+# Daily Reminder App
 
-A new Flutter project.
+🚀 How to Install
+1. Direct Download (APK)
+You can download and install the latest version of the app directly from our GitHub Releases page.
+
+- [Download the latest APK here](https://github.com/shashank-upadhya/daily-remainder/releases/download/v1.0.0/app.apk)
+
+Important: To install the app this way, you will need to enable "Install from unknown sources" in your Android settings. This is because the app is not being installed from the official Google Play Store.
 
 ## Getting Started
 
