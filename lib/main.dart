@@ -37,7 +37,6 @@ class Reminder {
         'hour': time.hour,
         'minute': time.minute,
         'createdAt': createdAt.millisecondsSinceEpoch,
-        // FIX: Replaced .value with .toARGB32()
         'colorValue': color.toARGB32(),
         'iconCodePoint': icon.codePoint,
       };
@@ -53,7 +52,6 @@ class Reminder {
         createdAt: DateTime.fromMillisecondsSinceEpoch(
           json['createdAt'] ?? DateTime.now().millisecondsSinceEpoch
         ),
-        // FIX: Replaced .value with .toARGB32()
         color: Color(json['colorValue'] ?? Colors.blue.toARGB32()),
         icon: IconData(
           json['iconCodePoint'] ?? Icons.alarm.codePoint, 
@@ -116,7 +114,6 @@ class _ReminderAppState extends State<ReminderApp> with WidgetsBindingObserver {
   IconData selectedIcon = Icons.alarm;
   List<Reminder> reminders = [];
   Timer? reminderTimer;
-  // FIX: Changed to final as it is never reassigned
   final Set<int> _shownInAppAlerts = {};
   bool _isAddingReminder = false;
 
@@ -218,7 +215,6 @@ class _ReminderAppState extends State<ReminderApp> with WidgetsBindingObserver {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  // FIX: Replaced deprecated withOpacity
                   color: reminder.color.withAlpha((255 * 0.1).round()),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -611,7 +607,6 @@ class _ReminderAppState extends State<ReminderApp> with WidgetsBindingObserver {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    // FIX: Replaced deprecated withOpacity
                     color: const Color(0xFF6366F1).withAlpha((255 * 0.1).round()),
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -698,7 +693,6 @@ class _ReminderAppState extends State<ReminderApp> with WidgetsBindingObserver {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              // FIX: Replaced deprecated withOpacity
                               color: reminder.color.withAlpha((255 * 0.2).round()),
                               width: 1,
                             ),
@@ -708,7 +702,6 @@ class _ReminderAppState extends State<ReminderApp> with WidgetsBindingObserver {
                             leading: Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                // FIX: Replaced deprecated withOpacity
                                 color: reminder.color.withAlpha((255 * 0.1).round()),
                                 borderRadius: BorderRadius.circular(10),
                               ),
